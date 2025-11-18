@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stack Test</title>
+  </head>
+  <body>
+    <h1>Se konsollen for output</h1>
+
+    <script type="module">
+      import { Stack } from "./stack.js";
+
+      const s = new Stack();
+
+      s.push(10);
+      s.push(20);
+      s.push(30);
+
+      console.log("peek:", s.peek());
+      console.log("size:", s.size());
+      console.log("get(1):", s.get(1));
+      console.log("pop:", s.pop());
+      console.log("peek:", s.peek());
+      console.log("size:", s.size());
+    </script>
+  </body>
+</html>

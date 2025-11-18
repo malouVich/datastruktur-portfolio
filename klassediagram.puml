@@ -1,0 +1,40 @@
+@startuml klassediagram
+class User {
+    -id: int
+    -name: String
+    -role: String
+}
+
+class Event {
+    -id: int
+    -title: String
+    -description: String
+    -date: Date
+    -time: Time
+    -eventType: String
+    -showOnBoard: boolean
+    -creator: User
+    -createdAt: DateTime
+    +editEvent()
+    +deleteEvent()
+}
+
+class Calendar {
+    -events: List<Event>
+    +createEvent(event: Event)
+    +editEvent(event: Event)
+    +deleteEvent(event: Event)
+    +getEvents(): List<Event>
+}
+
+class EventRepository {
+    +save(event: Event)
+    +update(event: Event)
+    +delete(event: Event)
+    +findAll(): List<Event>
+}
+
+User "1" --> "*" Event : creates
+Calendar "1" --> "*" Event
+Calendar --> EventRepository : persists
+@enduml
